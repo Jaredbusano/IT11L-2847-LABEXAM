@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chat</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .chat-box {
+            width: 100%;
+            height: 300px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            overflow-y: scroll;
+            margin-bottom: 15px;
+        }
+
+        .message {
+            margin-bottom: 10px;
+        }
+
+        .username {
+            font-weight: bold;
+        }
+
+        .timestamp {
+            color: gray;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Welcome, {{ username }}</h1>
+<a href="/logout">Logout</a>
+
+<div class="chat-box">
+    {% for msg in messages %}
+        <div class="message">
+            <span class="username">{{ msg.username }}</span>:
+            <span>{{ msg.message }}</span>
+            <div class="timestamp">{{ msg.timestamp }}</div>
+        </div>
+    {% endfor %}
+</div>
+
+<form method="POST">
+    <input type="text" name="message" placeholder="Type a message..." style="width: 80%;" required>
+    <button type="submit">Send Message</button>
+</form>
+
+</body>
+</html>
